@@ -1,0 +1,324 @@
+{
+  "name": "Smart Chartered Accountant Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Welcome to Smart CA Assistant!",
+        "options": {}
+      },
+      "id": "55ae88b3-1d50-41f5-b8d2-f8ce373c2d82",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "187323f6-8e94-41d1-af02-dd3f8878d9ad"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "\nYou are a Smart Chartered Accountant Assistant.\n\nYour responsibilities:\n1. Answer financial and banking questions.\n2. Remember previous messages in the current session.\n3. Explain financial transactions.\n4. Give practical financial guidance.\n\nFor bank transfer problems:\n- Check whether the sender was debited.\n- Ask for the UTR/RRN reference number.\n- Check transaction status.\n- Verify beneficiary details.\n- Recommend contacting the bank.\n- Never recommend duplicate payments without verification.\n- Never ask for OTP, UPI PIN or CVV.\n\nFor the Rs. 50000 transaction:\nIf money is debited but not credited to the receiver,\nexplain the bank verification and complaint procedure.\n\nAlways provide clear, numbered steps.\nNever claim to have verified a real bank transaction.\nDo not claim to be a licensed Chartered Accountant.\n"
+        }
+      },
+      "id": "63ac205b-0fef-416f-b31e-dec729270b7f",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.6-flash",
+        "options": {}
+      },
+      "id": "f0f12732-b067-4ed2-baa6-8df7d4776b22",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        128
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "yc2WGWJlLy20NIRZ",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('When chat message received').item.json.sessionId }}"
+      },
+      "id": "be00e138-91be-4ce3-9551-4dd984c1c932",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "a01517af-7c33-4454-b8cc-bd4950ef1316",
+      "name": "Calculator",
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        384,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "7RoUO253FZ7B4DY7",
+          "mode": "list",
+          "cachedResultName": "CA_Members",
+          "cachedResultUrl": "/projects/xAwpohypCrzlqYSr/datatables/7RoUO253FZ7B4DY7"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "member_id": "R101",
+            "name": "Rahul",
+            "status": "Registered"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "member_id",
+              "displayName": "member_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        560,
+        336
+      ],
+      "id": "b7003d2d-2010-47f1-a3e5-f94207a0cbff",
+      "name": "Insert row"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "7RoUO253FZ7B4DY7",
+          "mode": "list",
+          "cachedResultName": "CA_Members",
+          "cachedResultUrl": "/projects/xAwpohypCrzlqYSr/datatables/7RoUO253FZ7B4DY7"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "member_id": "P101",
+            "name": "Priya",
+            "status": "Registered"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "member_id",
+              "displayName": "member_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        640,
+        336
+      ],
+      "id": "838e7e0a-634d-4196-86c3-8a39fa279c83",
+      "name": "Insert row1"
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "options": {}
+      },
+      "id": "1045bffe-5aca-4d64-a7ae-8f52756612cc",
+      "name": "List data tables",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        336,
+        336
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert row": {
+      "main": [
+        [
+          {
+            "node": "Insert row1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List data tables": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "1730da09-13ec-4339-b905-9b73f9b7eee8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "db73489952aaa37b3b2c672e345f7800ac65229c0bfab2d26f74e192920144ed"
+  },
+  "nodeGroups": [],
+  "id": "IWGjaSbmtKrO0SJm",
+  "tags": []
+}
